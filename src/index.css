@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-app-bg: #f5f4f0;
+  --color-surface: #ffffff;
+  --color-surface2: #f0ede6;
+  --color-border: #e2ddd4;
+  --color-text-main: #1a1916;
+  --color-muted: #7a7570;
+  --color-accent: #2d6a4f;
+  --color-accent2: #52b788;
+  --color-warn: #e07b39;
+  --color-danger: #c0392b;
+  --color-info: #2563eb;
+  --font-sans: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+body {
+  background-color: var(--color-app-bg);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-area, #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  
+  .print-page {
+    width: 100%;
+    page-break-after: always;
+    padding: 10mm 12mm;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 9pt;
+    color: #000;
+  }
+  .print-page:last-child { page-break-after: avoid; }
+  
+  .pt { width: 100%; border-collapse: collapse; margin-bottom: 6pt; font-size: 8.5pt; }
+  .pt td, .pt th { border: 0.5pt solid #aaa; padding: 3pt 5pt; vertical-align: middle; }
+  .pt th { font-weight: bold; text-align: center; }
+
+  .bg-green  { background: #1a7a4a !important; color: #fff !important; font-weight: bold; }
+  .bg-green2 { background: #2d9e63 !important; color: #fff !important; }
+  .bg-lgreen { background: #c6efce !important; color: #276221 !important; }
+  .bg-mlgreen{ background: #a8d5b5 !important; color: #1a4a2e !important; }
+  .bg-yellow { background: #fff2cc !important; color: #7d6608 !important; }
+  .bg-hdr    { background: #d9ead3 !important; color: #1a3a22 !important; font-weight: bold; }
+  .bg-hdr2   { background: #b6d7a8 !important; color: #1a3a22 !important; font-weight: bold; }
+  .bg-amber  { background: #ffc000 !important; color: #000 !important; font-weight: bold; }
+  .bg-info   { background: #dce6f1 !important; color: #1f3864 !important; }
+  .bg-red    { background: #f4cccc !important; }
+  .bg-cyan   { background: #d0f0f8 !important; }
+  .bg-white  { background: #fff !important; }
+  .tc  { text-align: center; }
+  .tr  { text-align: right; }
+  .tl  { text-align: left; }
+  .bold { font-weight: bold; }
+  .small { font-size: 7.5pt; }
+  .red   { color: #cc0000 !important; }
+  .fs10  { font-size: 10pt; }
+  .fs11  { font-size: 11pt; }
+  .fs13  { font-size: 13pt; }
+  
+  .abs-day-hadir { background: #c6efce !important; }
+  .abs-day-off   { background: #f4cccc !important; }
+  .abs-total-row { background: #d9ead3 !important; font-weight: bold; }
+  .mat-total-row { background: #d9ead3 !important; font-weight: bold; }
+  
+  @page { margin: 8mm; size: A4 landscape; }
+}
